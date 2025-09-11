@@ -6,6 +6,72 @@
     <title>Rock, Paper, Scissors</title>
 </head>
 <body>
-    
+    <script>
+        function getRandomInt(max) {
+            return Math.floor(Math.random() * max);
+        }
+
+        function getComputerChoice() {
+            let value = getRandomInt(3);
+            if (value == 0) {
+                computerChoice = "ROCK";
+            } else if (value == 1) {
+                computerChoice = "PAPER";
+            } else {
+                computerChoice = "SCISSORS";
+            }
+            return computerChoice;
+        }
+
+        function getHumanChoice() {
+            let humanChoice = prompt("Choose your hand... ")
+            humanChoice = humanChoice.toUpperCase();
+            return humanChoice;
+        }
+
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function playRound(humanChoice, computerChoice) {
+            if (humanChoice == computerChoice) {
+                console.log("It's a tie!!");
+            } else if (humanChoice == "ROCK" && computerChoice == "SCISSORS") {
+                humanScore++;
+                console.log("Human Won the round!");
+            } else if (computerChoice == "ROCK" && humanChoice == "SCISSORS") {
+                computerScore++;
+                console.log("Computer Won the round!");
+            } else if (computerChoice == "PAPER" && humanChoice == "ROCK") {
+                computerScore++;
+                console.log("Computer Won the round!");
+            } else if (humanChoice == "PAPER" && computerChoice == "ROCK") {
+                humanScore++;
+                console.log("Human Won the round!");
+            } else if (humanChoice == "SCISSORS" && computerChoice == "PAPER") {
+                humanScore++;
+                console.log("Human Won the round!");
+            } else if (computerChoice == "SCISSORS" && humanChoice == "PAPER") {
+                computerScore++;
+                console.log("Computer Won the round!");
+            }
+        }
+
+        function playGame() {
+            for (let i = 0; i < 5; i++) {
+                let humanChoice = getHumanChoice();
+                let computerChoice = getComputerChoice();
+                playRound(humanChoice, computerChoice);
+            }
+            if (humanScore > computerScore) {
+                console.log("Congratulations!! Human Won!");
+            } else if (humanScore == computerScore){
+                console.log("Tie!");
+            } else {
+                console.log("You SUCK!! Computer Won!")
+            }
+        }
+
+        playGame();
+    </script>
 </body>
 </html>

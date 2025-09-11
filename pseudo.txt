@@ -1,0 +1,57 @@
+Function that randomly returns rock paper or scissors
+
+getComputerChoice() {
+    let value = 10 * math.random()
+    if value == 0 || value <= 3.3 {
+        computerChoice = "ROCK"
+    } else if value > 3.3 || value <= 6.6 {
+        computerChoice = "PAPER"
+    } else {
+        computerChoice = "SCISSORS"
+    }
+}
+
+getHumanChoice() {
+    let humanChoice = prompt("Choose your hand... ")
+    humanChoice.toUpperCase();
+}
+
+let humanScore = 0;
+let computerScore = 0;
+
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice == computerChoice){
+        console.log("It's a tie!!")
+    } else if (humanChoice == "ROCK" && computerChoice == "SCISSORS") {
+        humanScore++;
+        console.log("Human Won the round!")
+    } else if (computerChoice == "ROCK" && humanChoice == "SCISSORS") {
+        computerScore++;
+        console.log("Computer Won the round!")
+    } else if (computerChoice == "PAPER" && humanChoice == "ROCK") {
+        computerScore++;
+        console.log("Computer Won the round!")
+    } else if (humanChoice == "PAPER" && computerChoice == "ROCK") {
+        humanScore++;
+        console.log("Human the round!")
+    } else if (humanChoice == "SCISSORS" && computerChoice == "PAPER") {
+        humanScore++;
+        console.log("Human the round!")
+    } else if (computerChoice == "SCISSORS" && humanChoice == "PAPER") {
+        computerScore++;
+        console.log("Computer the round!")
+    }
+}
+
+function playGame() {
+    for (i=0; i<5; i++) {
+        playRound()
+    }
+    if (humanScore > computerScore) {
+        print ("Congratulations!! Human won!)
+    } else {
+        print("You suck!! Computer won")
+    }
+}
+
+playGame();
