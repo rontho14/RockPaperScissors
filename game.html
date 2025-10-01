@@ -1,77 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=, initial-scale=1.0" />
     <title>Rock, Paper, Scissors</title>
-</head>
-<body>
+  </head>
+  <body>
+    <button id="rock">Rock</button>
+    <button id="paper">Paper</button>
+    <button id="scissors">Scissors</button>
+
+    <div id="text">Choose your hand!</div>
+    <div id="score">
+      <div>
+        <span>Human Score:</span>
+        <span id="humanScore">0</span>
+      </div>
+      <div>
+        <span>Computer Score Score:</span>
+        <span id="computerScore">0</span>
+      </div>
+    </div>
+
     <script>
-        function getRandomInt(max) {
-            return Math.floor(Math.random() * max);
+      function getRandomInt(max) {
+        return Math.floor(Math.random() * max);
+      }
+
+      function getComputerChoice() {
+        let value = getRandomInt(3);
+        if (value == 0) {
+          computerChoice = "ROCK";
+        } else if (value == 1) {
+          computerChoice = "PAPER";
+        } else {
+          computerChoice = "SCISSORS";
+        }
+        return computerChoice;
+      }
+
+      let humanScore = 0;
+      let computerScore = 0;
+
+      function playRound(humanChoice, computerChoice) {
+        const div = document.getElementById("text");
+        let text = div.textContent;
+        const computerSpan = document.getElementById("computerScore");
+        const humanSpan = document.getElementById("humanScore");
+        let hScore = humanSpan.textContent;
+        let cScore = computerSpan.textContent;
+
+        if (humanChoice == computerChoice) {
+          text = "It's a tie!!";
+        } else if (humanChoice == "ROCK" && computerChoice == "SCISSORS") {
+          humanScore++;
+          text = "Human won the round!";
+        } else if (computerChoice == "ROCK" && humanChoice == "SCISSORS") {
+          computerScore++;
+          text = "Computer won the round!";
+        } else if (computerChoice == "PAPER" && humanChoice == "ROCK") {
+          computerScore++;
+          text = "Computer won the round!";
+        } else if (humanChoice == "PAPER" && computerChoice == "ROCK") {
+          humanScore++;
+          text = "Human won the round!";
+        } else if (humanChoice == "SCISSORS" && computerChoice == "PAPER") {
+          humanScore++;
+          text = "Human won the round!";
+        } else if (computerChoice == "SCISSORS" && humanChoice == "PAPER") {
+          computerScore++;
+          text = "Computer won the round!";
         }
 
-        function getComputerChoice() {
-            let value = getRandomInt(3);
-            if (value == 0) {
-                computerChoice = "ROCK";
-            } else if (value == 1) {
-                computerChoice = "PAPER";
-            } else {
-                computerChoice = "SCISSORS";
-            }
-            return computerChoice;
+        computerSpan.textContent = computerScore;
+        humanSpan.textContent = humanScore;
+        div.textContent = text;
+
+        if (computerScore === 5 || humanScore === 5) {
+          if (humanScore > computerScore) {
+            text = "Congratulations!! Human Won!";
+          } else if (humanScore == computerScore) {
+            text = "Tie!";
+          } else {
+            text = "You SUCK!! Computer Won!";
+          }
+          div.textContent = text;
+          computerScore = 0;
+          humanScore = 0;
         }
+      }
 
-        function getHumanChoice() {
-            let humanChoice = prompt("Choose your hand... ")
-            humanChoice = humanChoice.toUpperCase();
-            return humanChoice;
-        }
+      let rock = document.querySelector("#rock");
+      let paper = document.querySelector("#paper");
+      let scissors = document.querySelector("#scissors");
 
-        let humanScore = 0;
-        let computerScore = 0;
+      const playRock = rock.addEventListener("click", () => {
+        getComputerChoice();
+        playRound("ROCK", computerChoice);
+      });
 
-        function playRound(humanChoice, computerChoice) {
-            if (humanChoice == computerChoice) {
-                console.log("It's a tie!!");
-            } else if (humanChoice == "ROCK" && computerChoice == "SCISSORS") {
-                humanScore++;
-                console.log("Human Won the round!");
-            } else if (computerChoice == "ROCK" && humanChoice == "SCISSORS") {
-                computerScore++;
-                console.log("Computer Won the round!");
-            } else if (computerChoice == "PAPER" && humanChoice == "ROCK") {
-                computerScore++;
-                console.log("Computer Won the round!");
-            } else if (humanChoice == "PAPER" && computerChoice == "ROCK") {
-                humanScore++;
-                console.log("Human Won the round!");
-            } else if (humanChoice == "SCISSORS" && computerChoice == "PAPER") {
-                humanScore++;
-                console.log("Human Won the round!");
-            } else if (computerChoice == "SCISSORS" && humanChoice == "PAPER") {
-                computerScore++;
-                console.log("Computer Won the round!");
-            }
-        }
+      const playPaper = paper.addEventListener("click", () => {
+        getComputerChoice();
+        playRound("PAPER", computerChoice);
+      });
 
-        function playGame() {
-            for (let i = 0; i < 5; i++) {
-                let humanChoice = getHumanChoice();
-                let computerChoice = getComputerChoice();
-                playRound(humanChoice, computerChoice);
-            }
-            if (humanScore > computerScore) {
-                console.log("Congratulations!! Human Won!");
-            } else if (humanScore == computerScore){
-                console.log("Tie!");
-            } else {
-                console.log("You SUCK!! Computer Won!")
-            }
-        }
-
-        playGame();
+      const playScissors = scissors.addEventListener("click", () => {
+        getComputerChoice();
+        playRound("SCISSORS", computerChoice);
+      });
     </script>
-</body>
+  </body>
 </html>
